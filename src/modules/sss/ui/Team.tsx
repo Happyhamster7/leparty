@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Countdown, Do, Feed, RoundHead, Standings, TeamChip, useGame } from './common';
 import { PlayPublic, PlayTeam } from './Plays';
 import { fill } from '../messages';
@@ -180,20 +180,53 @@ function Pickpocket({ teams }: { teams: string[] }) {
   );
 }
 
+/** The first sentence of a description, for a shelf row. */
+const firstSentence = (t: string) => {
+  const first = t.split(/(?<=[.!?])\s/)[0];
+  return first.length > 70 ? `${first.slice(0, 68)}…` : first;
+};
+
+/**
+ * The shop: a shelf of rows by category, and a sheet that slides up
+ * from the bottom to pick who gets it and how many.
+ */
 function Shop({ round, me, teams }: { round: Round | null; me: string; teams: string[] }) {
-  const { view, send, busy, v } = useGame<View>();
+  const { view, send, busy, v, teamColour, membersOf } = useGame<View>();
+  const [cat, setCat] = useState<'drinks' | 'power'>('drinks');
   const [itemId, setItemId] = useState<string | null>(null);
   const [target, setTarget] = useState('');
   const [qty, setQty] = useState(1);
-  const [stake, setStake] = useState('');
+  const [stake, setStake] = useState(0);
   const [note, setNote] = useState('');
   const mine = view.teams.find((t) => t.id === me);
-  const drinks = view.items.filter((i) => i.type === 'drink');
-  const powerUps = view.items.filter((i) => i.type !== 'drink');
-  const item = view.items.find((i) => i.id === itemId) || null;
-  const quote = item?.type === 'drink' ? quoteDrinks(item, qty) : null;
-  const others = teams.filter((t) => t !== me);
+  const cash = mine?.money ?? 0;
+  const points = mine?.points ?? 0;
   const s = view.settings;
+  const shelves = (
+    [
+      ['drinks', '🍺 Drinks', view.items.filter((i) => i.type === 'drink')],
+      ['power', '⚡ Power-ups', view.items.filter((i) => i.type !== 'drink')],
+    ] as const
+  ).filter(([, , list]) => list.length);
+  const shelf = shelves.find(([k]) => k === cat) || shelves[0];
+  const item = view.items.find((i) => i.id === itemId) || null;
+  const others = teams.filter((t) => t !== me);
+
+  const open = (id: string) => {
+    const it = view.items.find((i) => i.id === id);
+    setItemId(id);
+    setTarget('');
+    setQty(1);
+    if (it?.type === 'bounty') setStake(Math.max(s.bountyMinStake, Math.min(10, s.bountyMaxStake, points)));
+  };
+  const close = () => setItemId(null);
+
+  useEffect(() => {
+    if (!itemId) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setItemId(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [itemId]);
 
   const buy = async () => {
     if (!item) return;
@@ -214,10 +247,26 @@ function Shop({ round, me, teams }: { round: Round | null; me: string; teams: st
           ? `Sent ${qty}× ${item.name} to ${v.team(target)}.`
           : `Bought ${item.name}.`,
     );
-    setItemId(null);
-    setStake('');
-    setQty(1);
+    close();
   };
+
+  // What the sheet's button says, and whether it can be pressed.
+  const isDrink = item?.type === 'drink';
+  const isBounty = item?.type === 'bounty';
+  const quote = item && isDrink ? quoteDrinks(item, qty) : null;
+  const cost = quote ? quote.cost : isBounty ? 0 : (item?.price ?? 0);
+  const mult = item?.bounty === 'winner' ? s.winnerMultiplier : s.bountyMultiplier;
+  const topStake = Math.min(s.bountyMaxStake, points);
+  const blocked = !item
+    ? ''
+    : isDrink && !target
+      ? `Pick a ${v.group} first`
+      : isBounty && points < s.bountyMinStake
+        ? `Needs ${s.bountyMinStake} points to stake`
+        : cost > cash
+          ? 'Not enough cash'
+          : '';
+  const action = !item ? '' : isDrink ? `Send for ${v.money(cost)}` : isBounty ? `Stake ${stake} point${stake === 1 ? '' : 's'}` : `Buy for ${v.money(cost)}`;
 
   return (
     <div className="g-shop">
@@ -226,91 +275,135 @@ function Shop({ round, me, teams }: { round: Round | null; me: string; teams: st
       </h2>
       {note ? <div className="notice" onClick={() => setNote('')}>{note}</div> : null}
       <p className="eyebrow">Send drinks: they score when they’re served</p>
-      <div className="g-shelf">
-        {drinks.map((d) => (
-          <button key={d.id} type="button" className={`g-item${itemId === d.id ? ' on' : ''}`} onClick={() => setItemId(itemId === d.id ? null : d.id)}>
-            <span className="g-item__name">
-              {d.emoji} {d.name}
-            </span>
-            <span className="mono">
-              {v.money(d.price)} · {d.points} pt{d.points === 1 ? '' : 's'}
-            </span>
+      <div className="g-cats" role="tablist">
+        {shelves.map(([k, label]) => (
+          <button key={k} type="button" role="tab" aria-selected={k === shelf?.[0]} className={k === shelf?.[0] ? 'on' : ''} onClick={() => setCat(k)}>
+            {label}
           </button>
         ))}
       </div>
-      <p className="eyebrow">Power-ups</p>
       <div className="g-shelf">
-        {powerUps.map((d) => (
-          <button key={d.id} type="button" className={`g-item${itemId === d.id ? ' on' : ''}`} onClick={() => setItemId(itemId === d.id ? null : d.id)}>
-            <span className="g-item__name">
-              {d.emoji} {d.name}
-            </span>
-            <span className="mono">{d.type === 'bounty' ? 'stake points' : v.money(d.price)}</span>
-          </button>
-        ))}
+        {(shelf ? shelf[2] : []).map((d) => {
+          const broke = d.type !== 'bounty' && d.price > cash;
+          return (
+            <button key={d.id} type="button" className={`g-item${broke ? ' g-item--broke' : ''}`} onClick={() => open(d.id)}>
+              <span className="g-item__e" aria-hidden="true">{d.emoji}</span>
+              <span className="g-item__main">
+                <span className="g-item__name">{d.name}</span>
+                <span className="g-item__hint">
+                  {d.type === 'drink' && d.bundles.length ? `Deals: ${d.bundles.map((b) => `${b.qty} for ${v.money(b.cost)}`).join(' · ')}` : firstSentence(fill(d.desc, v))}
+                </span>
+              </span>
+              <span className="g-item__price">
+                <b>{d.type === 'bounty' ? '★ stake' : v.money(d.price)}</b>
+                {d.type === 'drink' ? <small>★{d.points} each</small> : d.type === 'bounty' ? <small>wins {d.bounty === 'winner' ? s.winnerMultiplier : s.bountyMultiplier}×</small> : null}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {item ? (
-        <div className="box box--quiet g-buy">
-          <p style={{ marginTop: 0 }}>
-            <strong>
-              {item.emoji} {item.name}
-            </strong>
-          </p>
-          <p className="small">{fill(item.desc, v)}</p>
-          {item.type === 'drink' ? (
-            <>
-              <label className="field">Send to</label>
-              <div className="g-people">
-                {others.map((id) => (
-                  <button key={id} type="button" className={`g-person${target === id ? ' on' : ''}`} onClick={() => setTarget(id)}>
-                    {v.team(id)}
-                  </button>
-                ))}
+        <>
+          <div className="g-sheet-bg" onClick={close} />
+          <div className="g-sheet g-buy" role="dialog" aria-modal="true" aria-label={`${isDrink ? 'Send' : 'Buy'} ${item.name}`}>
+            <div className="g-sheet__head">
+              <span className="g-sheet__e" aria-hidden="true">{item.emoji}</span>
+              <div>
+                <h2>{item.name}</h2>
+                <p className="small">{fill(item.desc, v)}</p>
               </div>
-              <label className="field" htmlFor="sh-qty">How many (1 to 10)</label>
-              <div className="g-qty">
-                <button type="button" className="btn btn--quiet btn--inline" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="One fewer">
-                  −
-                </button>
-                <span id="sh-qty" className="mono g-qty__n">
-                  {qty}
-                </span>
-                <button type="button" className="btn btn--quiet btn--inline" onClick={() => setQty(Math.min(10, qty + 1))} aria-label="One more">
-                  +
-                </button>
-                {item.bundles.map((b) => (
-                  <button key={b.qty} type="button" className="btn btn--quiet btn--inline" onClick={() => setQty(b.qty)}>
-                    {b.qty} FOR {v.money(b.cost)}
+            </div>
+
+            {isDrink ? (
+              <>
+                <p className="field">Send to</p>
+                <div className="g-targets">
+                  {others.map((id) => (
+                    <button key={id} type="button" className={`g-person g-target${target === id ? ' on' : ''}`} style={{ '--c': teamColour(id) } as CSSProperties} onClick={() => setTarget(id)}>
+                      <span className="g-target__name">
+                        <i aria-hidden="true" />
+                        {v.team(id)}
+                      </span>
+                      {target === id ? <small>{membersOf(id).map((m) => m.name).join(', ') || 'Nobody yet'}</small> : null}
+                    </button>
+                  ))}
+                </div>
+                <p className="field">How many</p>
+                <div className="g-qty">
+                  <button type="button" className="btn btn--quiet btn--inline" disabled={qty <= 1} onClick={() => setQty(qty - 1)} aria-label="One fewer">
+                    −
                   </button>
-                ))}
-              </div>
-              <p className="mono">
-                Costs {v.money(quote?.cost)} · scores {quote?.points} · you have {v.money(mine?.money)}
-              </p>
-            </>
-          ) : null}
-          {item.type === 'bounty' ? (
-            <>
-              <label className="field" htmlFor="sh-stake">
-                Points to stake ({s.bountyMinStake} to {s.bountyMaxStake}; you have {mine?.points})
-              </label>
-              <input id="sh-stake" type="number" min={s.bountyMinStake} max={s.bountyMaxStake} value={stake} onChange={(e) => setStake(e.target.value)} />
-              <p className="small">
-                Hit it and get {item.bounty === 'winner' ? s.winnerMultiplier : s.bountyMultiplier}× your stake back.
-              </p>
-            </>
-          ) : null}
-          <button className="btn g-big" type="button" disabled={busy || (item.type === 'drink' && !target) || (item.type === 'bounty' && !stake)} onClick={buy}>
-            {item.type === 'drink' ? `Send ${qty}` : item.type === 'bounty' ? 'Place the bounty' : `Buy for ${v.money(item.price)}`}
-          </button>
-        </div>
+                  <b className="g-qty__n" aria-live="polite">{qty}</b>
+                  <button type="button" className="btn btn--inline" disabled={qty >= 10} onClick={() => setQty(qty + 1)} aria-label="One more">
+                    +
+                  </button>
+                  {item.bundles.map((b) => (
+                    <button key={b.qty} type="button" className={`g-deal${qty === b.qty ? ' on' : ''}`} onClick={() => setQty(b.qty)}>
+                      {b.qty} for {v.money(b.cost)}
+                    </button>
+                  ))}
+                </div>
+                <div className="g-total">
+                  <span>
+                    {qty}× {item.name}
+                    {quote?.bundle ? <em>deal</em> : null}
+                  </span>
+                  <span>
+                    <b>{v.money(cost)}</b> · <b>★ {quote?.points}</b>
+                  </span>
+                </div>
+                <p className="small">The {v.group} you send them to decides who drinks.</p>
+              </>
+            ) : null}
+
+            {isBounty && points >= s.bountyMinStake ? (
+              <>
+                <p className="field">Points to stake</p>
+                <div className="g-qty">
+                  <button type="button" className="btn btn--quiet btn--inline" disabled={stake <= s.bountyMinStake} onClick={() => setStake(Math.max(s.bountyMinStake, stake - 5))} aria-label="Five fewer">
+                    −5
+                  </button>
+                  <b className="g-qty__n" aria-live="polite">{stake}</b>
+                  <button type="button" className="btn btn--inline" disabled={stake >= topStake} onClick={() => setStake(Math.min(topStake, stake + 5))} aria-label="Five more">
+                    +5
+                  </button>
+                  {[5, 10, 20, 30]
+                    .filter((n) => n >= s.bountyMinStake && n <= topStake)
+                    .map((n) => (
+                      <button key={n} type="button" className={`g-deal${stake === n ? ' on' : ''}`} onClick={() => setStake(n)}>
+                        {n}
+                      </button>
+                    ))}
+                </div>
+                <div className="g-total">
+                  <span>Hit it and win</span>
+                  <span>
+                    <b>★ {stake * mult}</b> ({mult}× {stake})
+                  </span>
+                </div>
+              </>
+            ) : null}
+
+            <div className="g-sheet__actions">
+              <button className="btn btn--quiet" type="button" onClick={close}>
+                Cancel
+              </button>
+              <button className="btn" type="button" disabled={busy || !!blocked} onClick={buy}>
+                {blocked || action}
+              </button>
+            </div>
+            <p className="small g-sheet__foot">
+              {v.team(me)} has {v.money(cash)}
+              {isBounty ? ` and ${points} point${points === 1 ? '' : 's'}` : ''}.
+            </p>
+          </div>
+        </>
       ) : null}
     </div>
   );
 }
 
-/** Things the team has going on: bounties, power-ups waiting to start, Eye Spy, and what it has sent and been sent. */
 function Extras({ me }: { me: string }) {
   const { view, v } = useGame<View>();
   const active = view.bounties.filter((b) => b.status === 'active');

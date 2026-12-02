@@ -155,10 +155,11 @@ export async function serveEveryone(host: Page, bar: Page) {
 
 /** A team phone sends drinks through the shop and waits until the app confirms it. */
 export async function sendDrinks(phone: Page, item: string, to: string, qty = 1) {
+  await phone.getByRole('tab', { name: /Drinks/ }).click();
   await phone.locator('.g-item', { hasText: item }).first().click();
   await phone.locator('.g-buy .g-person', { hasText: to }).click();
   for (let i = 1; i < qty; i++) await phone.getByRole('button', { name: 'One more' }).click();
-  await phone.getByRole('button', { name: `Send ${qty}`, exact: true }).click();
+  await phone.getByRole('button', { name: /^Send for / }).click();
   await expect(phone.getByText(`Sent ${qty}× ${item} to ${to}.`)).toBeVisible();
 }
 
