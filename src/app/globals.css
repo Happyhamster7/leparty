@@ -1511,16 +1511,14 @@ table.list td.tight {
   margin-top: 12px;
 }
 
-.g-people,
-.g-shelf {
+.g-people {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 8px;
   margin: 10px 0 14px;
 }
 
-.g-person,
-.g-item {
+.g-person {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1533,8 +1531,7 @@ table.list td.tight {
   cursor: pointer;
 }
 
-.g-person.on,
-.g-item.on {
+.g-person.on {
   border-color: var(--rust);
   background: var(--fill);
 }
@@ -1544,8 +1541,214 @@ table.list td.tight {
   cursor: not-allowed;
 }
 
+/* ---------- the shop: tabs, a shelf of rows, and a sheet to send from ---------- */
+
+.g-cats {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.g-cats button {
+  flex: 1;
+  padding: 9px 6px;
+  font: 600 14px var(--body, inherit);
+  background: var(--fill);
+  color: var(--muted);
+  border: 2px solid var(--line);
+  border-bottom: 0;
+  cursor: pointer;
+}
+
+.g-cats button.on {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.g-shelf {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+}
+
+.g-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  cursor: pointer;
+  transition: transform 80ms ease-out, border-color 80ms ease-out;
+}
+
+.g-item:hover,
+.g-item:focus-visible {
+  border-color: var(--rust);
+}
+
+.g-item:active {
+  transform: translateY(2px);
+}
+
+.g-item--broke {
+  opacity: 0.55;
+}
+
+.g-item__e {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.g-item__main {
+  display: grid;
+  gap: 1px;
+}
+
 .g-item__name {
+  font-weight: 700;
+}
+
+.g-item__hint {
+  font-size: 12.5px;
+  color: var(--muted-2);
+}
+
+.g-item__price {
+  display: grid;
+  justify-items: end;
+  font-family: var(--mono, monospace);
+  white-space: nowrap;
+}
+
+.g-item__price b {
+  font-size: 17px;
+  color: var(--rust);
+}
+
+.g-item__price small {
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+
+.g-sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.g-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-width: 620px;
+  max-height: 88vh;
+  margin: 0 auto;
+  overflow: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 4px solid var(--rust);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+  animation: g-sheet-up 180ms ease-out;
+}
+
+@keyframes g-sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-sheet {
+    animation: none;
+  }
+
+  .g-item {
+    transition: none;
+  }
+}
+
+.g-sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.g-sheet__head h2 {
+  margin: 0;
+}
+
+.g-sheet__head .small {
+  margin: 2px 0 0;
+}
+
+.g-sheet__e {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.g-sheet .field {
+  margin: 14px 0 4px;
   font-weight: 600;
+}
+
+.g-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Every target is the same size until it's picked; then it opens to show who's on it. */
+.g-target {
+  --c: var(--rust);
+  flex: 1 1 96px;
+  font-weight: 700;
+}
+
+.g-target__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The team's colour, as a swatch beside its name. */
+.g-target__name i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--c);
+  border: 2px solid var(--ink);
+}
+
+.g-qty .btn {
+  min-width: 46px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.g-target.on {
+  flex-basis: 100%;
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 22%, var(--card));
+}
+
+.g-target small {
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 .g-qty {
@@ -1553,13 +1756,77 @@ table.list td.tight {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
 }
 
 .g-qty__n {
-  min-width: 2.5ch;
+  min-width: 56px;
+  padding: 2px 6px;
   text-align: center;
-  font-size: 22px;
+  font: 700 30px var(--mono, monospace);
+  line-height: 1.1;
+  background: var(--card);
+  border: 2px solid var(--ink);
+}
+
+.g-deal {
+  padding: 8px 10px;
+  font: 600 13px var(--mono, monospace);
+  background: var(--card);
+  color: var(--ink);
+  border: 2px dashed var(--rust);
+  cursor: pointer;
+}
+
+.g-deal.on {
+  border-style: solid;
+  background: var(--rust);
+  color: var(--paper);
+}
+
+.g-total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--fill);
+  border: 2px solid var(--line);
+}
+
+.g-total b {
+  font-family: var(--mono, monospace);
+  font-size: 17px;
+}
+
+.g-total em {
+  margin-left: 6px;
+  padding: 1px 6px;
+  font: 600 11px var(--mono, monospace);
+  text-transform: uppercase;
+  background: var(--rust);
+  color: var(--paper);
+}
+
+.g-sheet__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.g-sheet__actions .btn {
+  flex: 1;
+  width: auto;
+  margin: 0;
+}
+
+.g-sheet__actions .btn--quiet {
+  flex: 0 1 auto;
+}
+
+.g-sheet__foot {
+  margin: 10px 0 0;
+  text-align: center;
 }
 
 .g-bar__team {
@@ -1787,8 +2054,7 @@ table.list td.tight {
     flex: 1 1 auto;
   }
 
-  .g-people,
-  .g-shelf {
+  .g-people {
     grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
   }
 
@@ -1829,7 +2095,12 @@ table.list td.tight {
     gap: 8px;
   }
 
-  .g-buy .g-people {
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  .g-sheet {
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .g-item {
+    gap: 8px;
+    padding: 8px;
   }
 }

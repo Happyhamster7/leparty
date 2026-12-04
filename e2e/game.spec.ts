@@ -46,6 +46,7 @@ test('a night through every seat: picks, results, the shop, the bar, phone games
     await sendDrinks(pA, 'Spirit', 'Block B', 2);
     await expect(cash(pA)).toContainText('$37');
     await expect(pB.getByText(/Coming your way:\s*2× 🥃 Spirit from\s*Block A/)).toBeVisible();
+    await pC.getByRole('tab', { name: /Power-ups/ }).click();
     await pC.locator('.g-item', { hasText: 'Burner Phone' }).click();
     await pC.getByRole('button', { name: /Buy for \$45/ }).click();
     await expect(pC.getByText('Bought Burner Phone.')).toBeVisible();
@@ -133,8 +134,9 @@ test('a night through every seat: picks, results, the shop, the bar, phone games
     await expect(cash(pA)).toContainText('$0');
     await pA.locator('.g-item', { hasText: 'Wine' }).click();
     await pA.locator('.g-buy .g-person', { hasText: 'Block C' }).click();
-    await pA.getByRole('button', { name: 'Send 1', exact: true }).click();
-    await expect(pA.getByText('Not enough cash. Block A has $0, this costs $25.')).toBeVisible();
+    // A block that can't pay is told so on the button, and can't press it.
+    await expect(pA.locator('.g-sheet__actions').getByRole('button', { name: 'Not enough cash' })).toBeDisabled();
+    await pA.getByRole('button', { name: 'Cancel' }).click();
   });
 
   await test.step('a second phone takes the team over, and the first is told', async () => {

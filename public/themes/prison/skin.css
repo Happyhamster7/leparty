@@ -274,12 +274,123 @@ table.list th {
   padding: 2px 6px;
 }
 
-.g-item.on,
 .g-person.on {
   background: none;
   border-width: 15px;
   border-image: url('pixel/frame-card-active.png') 15 fill / 15px stretch;
   margin: -3px;
+}
+
+/* The shop: tabs on a board, cards on the shelf, a paper sheet to send from. */
+.g-cats {
+  gap: 3px;
+  padding: 0 12px;
+}
+
+.g-cats button {
+  background: none;
+  border-style: solid;
+  border-width: 12px 12px 0;
+  border-image: url('pixel/frame-tab-idle.png') 12 12 0 fill / 12px 12px 0 stretch;
+  color: var(--px-cream);
+  padding: 2px 4px;
+  font-size: 15px;
+}
+
+.g-cats button.on {
+  border-image-source: url('pixel/frame-tab.png');
+  color: var(--ink);
+}
+
+.g-shelf {
+  background: none;
+  border-style: solid;
+  border-width: 12px;
+  border-image: url('pixel/frame-board.png') 12 fill / 12px stretch;
+  padding: 3px;
+}
+
+.g-item:hover,
+.g-item:focus-visible {
+  border-width: 15px;
+  border-image: url('pixel/frame-card-active.png') 15 fill / 15px stretch;
+  margin: -3px;
+}
+
+.g-item__name,
+.g-item__price b,
+.g-qty__n,
+.g-total b {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.g-item__name {
+  font-size: 24px;
+}
+
+.g-item__price b {
+  font-size: 24px;
+  color: var(--rust-dark);
+}
+
+.g-sheet {
+  background: none;
+  border-style: solid;
+  border-width: 12px;
+  border-image: url('pixel/frame-paper.png') 9 fill / 12px stretch;
+  box-shadow: none;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+}
+
+.g-qty .btn {
+  font-family: var(--body, sans-serif);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.g-target.on {
+  background: none;
+}
+
+.g-qty__n {
+  background: none;
+  border-style: solid;
+  border-width: 9px;
+  border-image: url('pixel/frame-slot.png') 9 fill / 9px stretch;
+  min-width: 64px;
+  padding: 0 4px;
+  font-size: 34px;
+}
+
+.g-deal {
+  background: var(--px-cream);
+  border: 3px dashed var(--px-outline);
+}
+
+.g-deal.on {
+  border-style: solid;
+  background: var(--px-outline);
+  color: var(--px-gold);
+}
+
+.g-total {
+  background: none;
+  border-style: solid;
+  border-width: 9px;
+  border-image: url('pixel/frame-tooltip.png') 9 fill / 9px stretch;
+  padding: 3px 6px;
+}
+
+.g-total b {
+  font-size: 24px;
+  color: var(--rust-dark);
+}
+
+.g-total em {
+  background: var(--px-outline);
+  color: var(--px-gold);
 }
 
 .g-person.v-best {
