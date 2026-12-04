@@ -1551,6 +1551,8 @@ table.list td.tight {
 
 .g-cats button {
   flex: 1;
+  min-height: 44px;
+  white-space: nowrap;
   padding: 9px 6px;
   font: 600 14px var(--body, inherit);
   background: var(--fill);
@@ -1590,9 +1592,15 @@ table.list td.tight {
   transition: transform 80ms ease-out, border-color 80ms ease-out;
 }
 
-.g-item:hover,
 .g-item:focus-visible {
   border-color: var(--rust);
+}
+
+/* Only where there is a pointer to hover with: on a phone a tapped row would stay lit. */
+@media (hover: hover) {
+  .g-item:hover {
+    border-color: var(--rust);
+  }
 }
 
 .g-item:active {
@@ -1618,6 +1626,10 @@ table.list td.tight {
 }
 
 .g-item__hint {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: 12.5px;
   color: var(--muted-2);
 }
@@ -1652,10 +1664,12 @@ table.list td.tight {
   right: 0;
   bottom: 0;
   z-index: 41;
+  display: flex;
+  flex-direction: column;
   max-width: 620px;
   max-height: 88vh;
+  max-height: 88dvh;
   margin: 0 auto;
-  overflow: auto;
   padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
   background: var(--paper);
   color: var(--ink);
@@ -1679,6 +1693,14 @@ table.list td.tight {
   .g-item {
     transition: none;
   }
+}
+
+/* Everything above the buttons scrolls; the buttons never leave the screen. */
+.g-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .g-sheet__head {
@@ -1706,15 +1728,16 @@ table.list td.tight {
 }
 
 .g-targets {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
   gap: 8px;
 }
 
 /* Every target is the same size until it's picked; then it opens to show who's on it. */
 .g-target {
   --c: var(--rust);
-  flex: 1 1 96px;
+  min-height: 44px;
+  justify-content: center;
   font-weight: 700;
 }
 
@@ -1740,7 +1763,7 @@ table.list td.tight {
 }
 
 .g-target.on {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
   border-color: var(--c);
   background: color-mix(in srgb, var(--c) 22%, var(--card));
 }
@@ -1769,6 +1792,7 @@ table.list td.tight {
 }
 
 .g-deal {
+  min-height: 44px;
   padding: 8px 10px;
   font: 600 13px var(--mono, monospace);
   background: var(--card);
@@ -1809,9 +1833,10 @@ table.list td.tight {
 }
 
 .g-sheet__actions {
+  flex: none;
   display: flex;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .g-sheet__actions .btn {
@@ -2102,5 +2127,23 @@ table.list td.tight {
   .g-item {
     gap: 8px;
     padding: 8px;
+  }
+
+  .g-item__e {
+    font-size: 26px;
+  }
+
+  .g-cats button {
+    font-size: 13px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .g-sheet__e {
+    font-size: 36px;
+  }
+
+  .g-sheet .field {
+    margin-top: 10px;
   }
 }

@@ -225,7 +225,13 @@ function Shop({ round, me, teams }: { round: Round | null; me: string; teams: st
     if (!itemId) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setItemId(null);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    // The page behind stays put while the sheet is up.
+    const was = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = was;
+    };
   }, [itemId]);
 
   const buy = async () => {
@@ -307,6 +313,7 @@ function Shop({ round, me, teams }: { round: Round | null; me: string; teams: st
         <>
           <div className="g-sheet-bg" onClick={close} />
           <div className="g-sheet g-buy" role="dialog" aria-modal="true" aria-label={`${isDrink ? 'Send' : 'Buy'} ${item.name}`}>
+            <div className="g-sheet__body">
             <div className="g-sheet__head">
               <span className="g-sheet__e" aria-hidden="true">{item.emoji}</span>
               <div>
@@ -385,6 +392,11 @@ function Shop({ round, me, teams }: { round: Round | null; me: string; teams: st
               </>
             ) : null}
 
+            <p className="small g-sheet__foot">
+              {v.team(me)} has {v.money(cash)}
+              {isBounty ? ` and ${points} point${points === 1 ? '' : 's'}` : ''}.
+            </p>
+            </div>
             <div className="g-sheet__actions">
               <button className="btn btn--quiet" type="button" onClick={close}>
                 Cancel
@@ -393,10 +405,6 @@ function Shop({ round, me, teams }: { round: Round | null; me: string; teams: st
                 {blocked || action}
               </button>
             </div>
-            <p className="small g-sheet__foot">
-              {v.team(me)} has {v.money(cash)}
-              {isBounty ? ` and ${points} point${points === 1 ? '' : 's'}` : ''}.
-            </p>
           </div>
         </>
       ) : null}
