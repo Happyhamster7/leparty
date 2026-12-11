@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { THEME_PACKS, getTheme, sitePack, themeCss, themePack } from './index';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { THEME_PACKS, getTheme, sitePack, themeCss, themePack, themeVars } from './index';
 import { PRISON } from './prison';
 import { PLAIN } from './plain';
 import { CHRISTMAS } from './christmas';
@@ -79,4 +81,23 @@ test('themeCss writes one :root rule and drops anything that could break out of 
     tokens: { '--ink': '#000', '--bad': 'red}</style><script>alert(1)</script>', '--x;y': '#fff' },
   } as typeof PLAIN;
   assert.equal(themeCss(hostile), ':root{--ink:#000}');
+});
+
+test('themeVars gives a card its theme\'s tokens, with the same filter as themeCss', () => {
+  assert.equal(themeVars(CHRISTMAS)['--rust'], '#b3202a');
+  const hostile = { ...PLAIN, tokens: { '--ink': '#000', '--bad': 'red;position:fixed' } } as typeof PLAIN;
+  assert.deepEqual(themeVars(hostile), { '--ink': '#000' });
+});
+
+test('a card stylesheet only ever styles its own theme\'s cards', () => {
+  const dressed = THEME_PACKS.filter((p) => p.skin?.card);
+  assert.deepEqual(dressed.map((p) => p.key), ['jail', 'christmas']);
+  for (const pack of dressed) {
+    const css = readFileSync(join(process.cwd(), 'public', pack.skin!.card!), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const selectors = [...css.matchAll(/(^|\})([^{}]+)\{/g)].flatMap((m) => m[2].split(','));
+    assert.ok(selectors.length > 0, pack.key);
+    for (const s of selectors) {
+      assert.ok(s.trim().startsWith(`.party-card[data-party-theme='${pack.key}']`), `${pack.key}: ${s.trim()}`);
+    }
+  }
 });

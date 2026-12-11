@@ -38,7 +38,17 @@ export type ThemePack = {
    * ordinary components in this theme's art. Served from `public/`.
    * Screen only: printed cards stay plain.
    */
-  skin?: { href: string; fonts?: string };
+  skin?: {
+    href: string;
+    fonts?: string;
+    /**
+     * A second, small stylesheet that dresses one party's card where
+     * parties of different themes are listed together. The skin itself
+     * can't be used there: it styles the whole page. Every rule in it
+     * starts with `.party-card[data-party-theme='<key>']`.
+     */
+    card?: string;
+  };
   /**
    * This theme's own versions of the TV's sound cues. Optional, and
    * any cue left out plays the default. See `src/lib/sounds.ts`.

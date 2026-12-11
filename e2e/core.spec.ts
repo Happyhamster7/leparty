@@ -14,6 +14,12 @@ test('a guest signs up, joins a party and reaches every page of the invite', asy
   await guest.click('button[type=submit]');
   await guest.waitForURL(/\/parties/);
 
+  // In the list, a party wears its own theme: its card, its colours and its word for yes.
+  const card = guest.locator('.party-card').filter({ hasText: party.title });
+  await expect(card).toHaveAttribute('data-party-theme', 'jail');
+  await expect(card.getByRole('button', { name: 'Report for intake' })).toBeVisible();
+  expect(await card.evaluate((el) => getComputedStyle(el).getPropertyValue('--paper').trim())).toBe('#fde6b2');
+
   await guest.locator('li, div, article').filter({ hasText: party.title }).last().locator('button').first().click();
   await guest.waitForURL(/\/i\/[0-9a-f]+/);
   const token = guest.url().split('/i/')[1].split('/')[0];

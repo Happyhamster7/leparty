@@ -1,0 +1,82 @@
+/*
+ * A Christmas party's card in the party list: the skin's snowy card
+ * with candy-cane trim, at card size. Loaded on pages that list
+ * parties of different themes, where the skin itself (which styles the
+ * whole page) can't be. Every rule is scoped to this theme's cards.
+ *
+ * Like the skin, it is drawn in CSS and needs no images.
+ */
+
+.party-card[data-party-theme='christmas'] {
+  --display: 'Mountains of Christmas', 'Oswald', serif;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding-top: 26px;
+  box-shadow: 0 4px 0 var(--line);
+}
+
+/* The candy-cane trim along the top. */
+.party-card[data-party-theme='christmas']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: repeating-linear-gradient(135deg, #b3202a 0 10px, #ffffff 10px 20px);
+  border-bottom: 2px solid var(--line);
+}
+
+.party-card[data-party-theme='christmas'] h2 {
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--rust);
+}
+
+.party-card[data-party-theme='christmas'] .eyebrow {
+  color: var(--rust-dark);
+}
+
+/* A glossy bauble, as in the skin. */
+.party-card[data-party-theme='christmas'] .btn {
+  background: linear-gradient(180deg, #cc2b36 0%, #b3202a 55%, #8a1620 100%);
+  color: #ffffff;
+  border: 2px solid #8a1620;
+  border-radius: 12px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #5f0f16;
+  min-height: 48px;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.party-card[data-party-theme='christmas'] .btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d83a45 0%, #c02530 55%, #8a1620 100%);
+  transform: translateY(-1px);
+}
+
+.party-card[data-party-theme='christmas'] .btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3), 0 1px 0 #5f0f16;
+}
+
+.party-card[data-party-theme='christmas'] .btn--quiet,
+.party-card[data-party-theme='christmas'] .btn--quiet:hover:not(:disabled) {
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink-soft);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #b9cabd;
+}
+
+.party-card[data-party-theme='christmas'] .btn--quiet:hover:not(:disabled) {
+  background: var(--fill);
+}
+
+.party-card[data-party-theme='christmas'] .btn--quiet:active:not(:disabled) {
+  box-shadow: 0 1px 0 #b9cabd;
+}

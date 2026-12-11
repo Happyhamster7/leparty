@@ -32,11 +32,26 @@ export function sitePack(): ThemePack {
   return BY_KEY.get(process.env.SITE_THEME ?? '') ?? PLAIN;
 }
 
+/** A pack's tokens, minus anything that isn't a plain custom property and value. */
+function safeTokens(pack: ThemePack): [string, string][] {
+  return Object.entries(pack.tokens).filter(
+    ([name, value]) => /^--[a-z0-9-]+$/.test(name) && /^[#a-zA-Z0-9(),.%\s'-]+$/.test(value),
+  );
+}
+
 /** A `:root` rule carrying a pack's tokens, for a <style> tag. */
 export function themeCss(pack: ThemePack): string {
-  const body = Object.entries(pack.tokens)
-    .filter(([name, value]) => /^--[a-z0-9-]+$/.test(name) && /^[#a-zA-Z0-9(),.%\s'-]+$/.test(value))
+  const body = safeTokens(pack)
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
   return `:root{${body}}`;
+}
+
+/**
+ * A pack's tokens as an inline style, for one element on a page that
+ * shows several themes at once (a party's card in the party list).
+ * Everything inside that element then reads this theme's colours.
+ */
+export function themeVars(pack: ThemePack): Record<string, string> {
+  return Object.fromEntries(safeTokens(pack));
 }
