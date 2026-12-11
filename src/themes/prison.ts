@@ -51,6 +51,7 @@ export const PRISON: ThemePack = {
   },
   skin: {
     href: '/themes/prison/skin.css',
+    card: '/themes/prison/card.css',
     fonts: 'https://fonts.googleapis.com/css2?family=Jersey+10&display=swap',
   },
   camera: { lineup: true },

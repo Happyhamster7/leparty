@@ -54,6 +54,7 @@ export const CHRISTMAS: ThemePack = {
   },
   skin: {
     href: '/themes/christmas/skin.css',
+    card: '/themes/christmas/card.css',
     fonts: 'https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap',
   },
   camera: { lineup: false },

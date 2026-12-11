@@ -368,6 +368,79 @@ a:focus-visible {
   color: #b9b2a2;
 }
 
+/*
+ * A party in the party list. The card carries its own party's tokens
+ * as an inline style (themeVars), so everything inside reads that
+ * theme's colours, whatever the page around it wears. The rules here
+ * also put back what a site-wide skin may have changed, so a card
+ * never wears the page's theme by accident. A theme's own card sheet
+ * (public/themes/<name>/card.css) then dresses it.
+ */
+.party-card {
+  --display: 'Oswald', 'IBM Plex Sans', sans-serif;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-image: none;
+  margin-bottom: 14px;
+}
+
+.party-card h2 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.party-card .eyebrow {
+  color: var(--rust);
+}
+
+.party-card__venue {
+  margin-bottom: 10px;
+}
+
+.party-card__blurb {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.party-card .btn {
+  background: var(--rust);
+  color: #fff;
+  border: none;
+  border-image: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  text-shadow: none;
+  padding: 0 20px;
+}
+
+.party-card .btn:hover:not(:disabled) {
+  background: var(--rust-dark);
+  transform: none;
+}
+
+.party-card .btn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.party-card .btn--quiet,
+.party-card .btn--quiet:hover:not(:disabled) {
+  background: transparent;
+  color: var(--muted-2);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.party-card .btn--quiet:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
 .stamp {
   display: inline-block;
   border: 3px solid var(--rust);

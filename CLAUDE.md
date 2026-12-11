@@ -191,6 +191,13 @@ too.
   only Prison photographs guests against a height chart).
   A pack may also bring a `skin` (a stylesheet under `public/themes`),
   `sounds` for the TV's cues, and `gameWords`.
+- The party list (`/parties`) shows parties of different themes on one
+  page, so a skin, which styles the whole page, can't be loaded there.
+  Each `.party-card` carries its party's tokens inline (`themeVars`)
+  and a theme may bring a small `skin.card` stylesheet, every rule of
+  which is scoped to `.party-card[data-party-theme='<key>']`
+  (`themes.test.ts` checks). Change a skin's frame or button, change
+  its card sheet too.
 
 ## State of play
 
