@@ -36,6 +36,15 @@ test('every screen fits the narrowest phone, in both themes', async ({ browser }
         // Open the widest thing a phone shows: the shop with a drink selected and eight teams to send to.
         await page.locator('.g-item', { hasText: 'Spirit' }).first().click();
         await expect(page.locator('.g-buy')).toBeVisible();
+        // With a team picked and its roster showing, Send is still on the screen: nobody should have to scroll to find it.
+        await page.locator('.g-target').nth(3).click();
+        const send = page.getByRole('button', { name: /^Send for/ });
+        await expect(send).toBeVisible();
+        const box = (await send.boundingBox())!;
+        expect(box.y + box.height, `${theme}: Send is below the screen`).toBeLessThanOrEqual(page.viewportSize()!.height);
+        // Everything tappable in the sheet is big enough for a thumb.
+        const small = await page.locator('.g-sheet button').evaluateAll((els) => els.filter((el) => { const r = el.getBoundingClientRect(); return r.height < 40 || r.width < 40; }).map((el) => el.textContent));
+        expect(small, `${theme}: buttons too small to tap`).toEqual([]);
       } else {
         await page.waitForLoadState('networkidle');
       }

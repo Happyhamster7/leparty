@@ -310,11 +310,18 @@ table.list th {
   padding: 3px;
 }
 
-.g-item:hover,
 .g-item:focus-visible {
   border-width: 15px;
   border-image: url('pixel/frame-card-active.png') 15 fill / 15px stretch;
   margin: -3px;
+}
+
+@media (hover: hover) {
+  .g-item:hover {
+    border-width: 15px;
+    border-image: url('pixel/frame-card-active.png') 15 fill / 15px stretch;
+    margin: -3px;
+  }
 }
 
 .g-item__name,
@@ -565,4 +572,34 @@ table.list th {
   .stat .value {
     font-size: 32px;
   }
+}
+
+/* The shop on a narrow phone: the frames give width back to the words. */
+@media (max-width: 560px) {
+  .g-cats {
+    padding: 0 3px;
+  }
+
+  .g-cats button {
+    font-size: 13px;
+    padding: 0;
+  }
+
+  .g-shelf {
+    border-width: 9px;
+    padding: 0;
+  }
+
+  .g-item {
+    padding: 0 3px;
+  }
+
+  .g-item__name {
+    font-size: 21px;
+  }
+}
+
+/* Room for the picked card's wider frame, so the sheet never scrolls sideways. */
+.g-sheet__body {
+  padding: 3px;
 }
