@@ -34,11 +34,11 @@ export default async function InvitePage({ params }: { params: { token: string }
     <div className="shell">
       <div className="topbar">
         <span>{theme.deptLabel.toUpperCase()}</span>
-        <span>FORM 1-A</span>
+        <span>{theme.inviteTagLabel.toUpperCase()}</span>
       </div>
 
       <div className="body">
-        <p className="eyebrow">Notice of detainment</p>
+        <p className="eyebrow">{theme.inviteEyebrow}</p>
         <h1 className="huge">{event.theme_title || event.name}</h1>
         <hr className="rule" />
         <p className="mono">

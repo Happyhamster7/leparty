@@ -6,7 +6,7 @@ export default function JoinButton() {
   const { pending } = useFormStatus();
   return (
     <button className="btn btn--inline" type="submit" disabled={pending}>
-      {pending ? 'Filing…' : "I'm going"}
+      {pending ? 'Saving…' : "I'm going"}
     </button>
   );
 }

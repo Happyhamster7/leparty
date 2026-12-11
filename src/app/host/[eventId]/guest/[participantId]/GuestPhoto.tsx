@@ -10,12 +10,16 @@ export default function GuestPhoto({
   plate,
   existingUrl,
   compact = false,
+  photoNoun,
+  lineup,
 }: {
   eventId: string;
   participantId: string;
   plate: string;
   existingUrl: string | null;
   compact?: boolean;
+  photoNoun?: string;
+  lineup?: boolean;
 }) {
   const router = useRouter();
   const upload = saveGuestPhoto.bind(null, eventId, participantId);
@@ -24,6 +28,8 @@ export default function GuestPhoto({
     <MugshotCapture
       plate={plate}
       existingUrl={existingUrl}
+      photoNoun={photoNoun}
+      lineup={lineup}
       upload={upload}
       compact={compact}
       onDone={() => router.refresh()}

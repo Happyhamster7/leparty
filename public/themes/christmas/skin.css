@@ -1,0 +1,746 @@
+/*
+ * The Christmas theme's skin. Loaded only on a Christmas party's
+ * pages, after globals.css, and only on screens (not print).
+ *
+ * Like every skin it dresses the app's ordinary components (.shell,
+ * .btn, .box, inputs, the game's .g-* pieces) and adds no components
+ * and no behaviour: take this file away and every page still works, in
+ * the pack's plain colours.
+ *
+ * Everything here is drawn in CSS. There are no image files: the snow,
+ * the string of lights and the candy-cane trim are gradients.
+ */
+
+:root {
+  --display: 'Mountains of Christmas', 'Oswald', serif;
+  --x-pine: #12302a;
+  --x-pine-2: #1c4a3e;
+  --x-berry: #b3202a;
+  --x-berry-dark: #8a1620;
+  --x-gold: #e9b949;
+  --x-gold-dark: #8a6410;
+  --x-snow: #ffffff;
+  --x-cane: repeating-linear-gradient(135deg, var(--x-berry) 0 10px, var(--x-snow) 10px 20px);
+}
+
+/* ---------- the night sky, with snow coming down ---------- */
+
+html,
+body {
+  background-color: var(--x-pine);
+}
+
+body {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 1px, transparent 2px),
+    linear-gradient(180deg, #0c2620 0%, #17413a 100%);
+  background-size: 170px 170px, 110px 110px, 70px 70px, 100% 100%;
+  background-position: 0 0, 40px 60px, 20px 30px, 0 0;
+  background-attachment: fixed;
+  animation: x-snow 14s linear infinite;
+}
+
+@keyframes x-snow {
+  to {
+    background-position: 60px 340px, 10px 390px, 50px 240px, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+}
+
+/* ---------- type: a hand-lettered face for titles and numbers ---------- */
+
+h1,
+h2,
+h3,
+.huge,
+.stat .value,
+.stamp {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+h1,
+.huge {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--x-berry);
+}
+
+h2 {
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+h3 {
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.eyebrow,
+label.field {
+  color: var(--x-berry-dark);
+}
+
+/* ---------- the page: a snowy card with candy-cane trim ---------- */
+
+.shell {
+  background: var(--paper);
+  border-top: 12px solid;
+  border-image: var(--x-cane) 12;
+  border-image-width: 12px 0 0;
+  min-height: calc(100vh - 24px);
+  margin: 12px auto;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* A green band with a string of lights hanging under it. */
+.topbar {
+  position: relative;
+  background: var(--x-pine-2);
+  color: var(--x-snow);
+  padding-bottom: 20px;
+  font-size: 11px;
+}
+
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 12px;
+  background:
+    radial-gradient(circle at 12px 7px, #ff5a5f 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 36px 7px, var(--x-gold) 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 60px 7px, #5ad17a 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 84px 7px, #6fb7ff 0 4.5px, transparent 5.5px),
+    linear-gradient(#0a1c18, #0a1c18) 0 0 / 100% 2px no-repeat;
+  background-size: 96px 12px, 96px 12px, 96px 12px, 96px 12px, 100% 2px;
+  animation: x-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes x-twinkle {
+  50% {
+    filter: brightness(1.35) saturate(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar::after {
+    animation: none;
+  }
+}
+
+.topbar a,
+.topbar button {
+  color: var(--x-gold);
+}
+
+.rule {
+  border: 0;
+  border-top: 2px dashed var(--line);
+}
+
+/* ---------- buttons: glossy baubles ---------- */
+
+.btn {
+  background: linear-gradient(180deg, #cc2b36 0%, var(--x-berry) 55%, var(--x-berry-dark) 100%);
+  color: var(--x-snow);
+  border: 2px solid var(--x-berry-dark);
+  border-radius: 12px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #5f0f16;
+  min-height: 48px;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d83a45 0%, #c02530 55%, var(--x-berry-dark) 100%);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3), 0 1px 0 #5f0f16;
+}
+
+.btn--quiet,
+.btn--ghost,
+.copy-link {
+  background: var(--x-snow);
+  color: var(--x-pine);
+  border: 2px solid var(--x-pine-2);
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #b9cabd;
+}
+
+.btn--quiet:hover:not(:disabled),
+.btn--ghost:hover:not(:disabled) {
+  background: var(--fill);
+}
+
+.btn--quiet:active:not(:disabled),
+.btn--ghost:active:not(:disabled) {
+  box-shadow: 0 1px 0 #b9cabd;
+}
+
+/* The one big next step on a screen: evergreen with a gold edge. */
+.g-big {
+  background: linear-gradient(180deg, #2f7a5f 0%, #1f5c47 55%, var(--x-pine-2) 100%);
+  border-color: var(--x-gold);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3), 0 4px 0 #0a1c18;
+  min-height: 60px;
+}
+
+.g-big:hover:not(:disabled) {
+  background: linear-gradient(180deg, #388a6c 0%, #256a52 55%, var(--x-pine-2) 100%);
+}
+
+.g-big:active:not(:disabled) {
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.2), 0 1px 0 #0a1c18;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+/* ---------- inputs ---------- */
+
+input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']),
+select,
+textarea {
+  background: var(--x-snow);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--x-berry);
+  outline: 3px solid rgba(233, 185, 73, 0.55);
+  outline-offset: 0;
+}
+
+/* ---------- panels ---------- */
+
+.box,
+.g-fold,
+.stat {
+  background: var(--x-snow);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+/* A gift tag. */
+.notice {
+  background: #fff7dd;
+  border: 2px solid var(--x-gold);
+  border-left-width: 8px;
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.box--quiet {
+  background: var(--fill);
+}
+
+.box--dark {
+  background: linear-gradient(180deg, var(--x-pine-2), var(--x-pine));
+  border-color: var(--x-gold);
+  color: var(--x-snow);
+}
+
+.box--dark h2,
+.box--dark h3 {
+  color: var(--x-gold);
+}
+
+.box--dark .eyebrow,
+.box--dark .small,
+.box--dark label.field {
+  color: #d9e8dc;
+}
+
+/* Lighter panels inside a dark one keep dark text. */
+.box--dark .box,
+.box--dark .g-fold {
+  color: var(--ink);
+}
+
+.box--dark .box .eyebrow,
+.box--dark .box .small,
+.box--dark .box label.field {
+  color: var(--muted);
+}
+
+.box--dark .box h2,
+.box--dark .box h3 {
+  color: var(--ink);
+}
+
+.stat .value {
+  color: var(--x-berry);
+}
+
+.stamp {
+  color: var(--x-berry);
+  border-color: var(--x-berry);
+  border-radius: 8px;
+}
+
+table.list th {
+  color: var(--x-berry-dark);
+}
+
+/* ---------- the game's pieces ---------- */
+
+.g-person,
+.g-item {
+  background: var(--x-snow);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+.g-person.on {
+  border-color: var(--x-gold);
+  background: #fff7dd;
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.5);
+}
+
+.g-person.v-worst {
+  background: var(--x-berry);
+  border-color: var(--x-berry-dark);
+  color: var(--x-snow);
+}
+
+.g-person.v-worst .small {
+  color: var(--x-snow);
+}
+
+/* The round's four steps: the current one is a red ribbon. */
+.g-phases span {
+  background: var(--fill);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.g-phases span.on {
+  background: var(--x-berry);
+  border-color: var(--x-berry-dark);
+  color: var(--x-snow);
+}
+
+.g-chip {
+  background: var(--x-snow);
+  border-radius: 6px;
+}
+
+.g-clock {
+  background: var(--x-pine-2);
+  color: var(--x-gold);
+  border-radius: 8px;
+  padding: 0 10px;
+  font-family: var(--display);
+  display: inline-block;
+  line-height: 1.25;
+}
+
+.g-clock--low {
+  background: var(--x-berry);
+  color: var(--x-snow);
+}
+
+.g-tag {
+  background: var(--x-berry);
+  color: var(--x-snow);
+  border-radius: 6px;
+}
+
+.g-options li {
+  background: var(--x-snow);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+
+.g-options li.right {
+  background: #1f5c47;
+  border-color: var(--x-gold);
+  color: var(--x-snow);
+  outline: none;
+}
+
+.g-flash {
+  background: var(--x-berry);
+  border: 2px solid var(--x-gold);
+  border-radius: 12px;
+  color: var(--x-snow);
+}
+
+/* The shop: ribbon tabs over a shelf of presents, and a wrapped sheet to send from. */
+.g-cats button {
+  background: var(--fill);
+  border: 2px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  color: var(--muted);
+}
+
+.g-cats button.on {
+  background: var(--x-berry);
+  border-color: var(--x-berry-dark);
+  color: var(--x-snow);
+}
+
+.g-shelf {
+  background: var(--x-pine-2);
+  border: 2px solid var(--x-berry-dark);
+  border-radius: 0 0 14px 14px;
+}
+
+/* On the green shelf a faded row turns murky; grey it instead. */
+.g-item--broke {
+  opacity: 1;
+  background: #d5ded6;
+  color: var(--muted);
+}
+
+.g-item--broke .g-item__price b {
+  color: var(--muted);
+}
+
+.g-item:focus-visible {
+  border-color: var(--x-gold);
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.5);
+}
+
+@media (hover: hover) {
+  .g-item:hover {
+    border-color: var(--x-gold);
+    box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.5);
+  }
+}
+
+.g-item__name,
+.g-item__price b,
+.g-qty__n,
+.g-total b {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.g-item__name {
+  font-size: 22px;
+}
+
+.g-item__price b {
+  font-size: 22px;
+  color: var(--x-berry);
+}
+
+.g-sheet {
+  background: var(--paper);
+  border-top: 12px solid;
+  border-image: var(--x-cane) 12;
+  border-image-width: 12px 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.g-target.on {
+  background: #fff7dd;
+}
+
+.g-target__name i {
+  border-radius: 50%;
+}
+
+.g-qty__n {
+  background: var(--x-snow);
+  border: 2px solid var(--x-pine-2);
+  border-radius: 10px;
+  min-width: 64px;
+  font-size: 32px;
+  color: var(--x-berry);
+}
+
+.g-deal {
+  background: #fff7dd;
+  border: 2px dashed var(--x-gold-dark);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.g-deal.on {
+  background: #1f5c47;
+  border-style: solid;
+  border-color: var(--x-gold);
+  color: var(--x-snow);
+}
+
+.g-total {
+  background: var(--x-snow);
+  border: 2px solid var(--x-gold);
+  border-radius: 10px;
+}
+
+.g-total b {
+  font-size: 22px;
+  color: var(--x-berry);
+}
+
+.g-total em {
+  background: #1f5c47;
+  color: var(--x-snow);
+  border-radius: 4px;
+}
+
+/* ---------- the TV: snowy cards against the night ---------- */
+
+.tv,
+.tv--game {
+  background: none;
+  color: var(--ink);
+}
+
+.tv__head h1,
+.tv--game .tv__head h1 {
+  font-family: var(--display);
+  color: var(--x-snow);
+  text-shadow: 0 3px 0 var(--x-berry-dark), 0 0 24px rgba(233, 185, 73, 0.6);
+}
+
+.tv__head .mono,
+.tv--game .tv__head .mono {
+  color: var(--x-gold);
+}
+
+.tv__wait {
+  color: var(--x-snow);
+}
+
+.tv__group,
+.g-tv__main,
+.g-tv__side,
+.tv-poll > div:not(.tv-poll__qr),
+.reel {
+  background: var(--paper);
+  border: 4px solid var(--x-gold);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  padding: 1.2vh 1vw;
+}
+
+.g-tv__headline,
+.tv-poll__winner {
+  font-family: var(--display);
+  color: var(--x-berry);
+}
+
+.tv-poll .tv__wait {
+  color: var(--ink);
+}
+
+.tv-poll__qr {
+  border-radius: 12px;
+  outline: 4px solid var(--x-gold);
+}
+
+/* ---------- phones: give the content the width ---------- */
+
+@media (max-width: 560px) {
+  .shell {
+    margin: 0 auto;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  h1,
+  .huge {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .g-item__name,
+  .g-item__price b {
+    font-size: 20px;
+  }
+}
+
+/* ---------- signing up: the invite, who you are, your portrait, the feast ---------- */
+
+.lede {
+  color: var(--ink-soft);
+}
+
+/* How much do you drink: five cards, the picked one lit in gold. */
+.radio {
+  background: var(--x-snow);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+.radio .num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.radio:has(input:checked) {
+  border: 2px solid var(--x-gold);
+  background: #fff7dd;
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.45);
+}
+
+.radio:has(input:checked) .num {
+  background: var(--x-berry);
+  color: var(--x-snow);
+}
+
+.radio input {
+  accent-color: var(--x-berry);
+}
+
+.error {
+  color: var(--x-berry-dark);
+}
+
+/* The portrait: a Christmas card with a white border and a gift tag for the name. */
+.camera {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px) 0 0 / 46px 46px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 1px, transparent 2px) 23px 23px / 46px 46px,
+    linear-gradient(180deg, var(--x-pine-2), var(--x-pine));
+  border: 8px solid var(--x-snow);
+  border-radius: 14px;
+  outline: 2px solid var(--x-gold);
+  box-shadow: 0 8px 22px rgba(18, 48, 42, 0.3);
+}
+
+.camera .hint {
+  color: var(--x-snow);
+}
+
+.camera .plate {
+  background: var(--x-gold);
+  color: var(--x-pine);
+  border-radius: 6px;
+  font-weight: 600;
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 0 var(--x-gold-dark);
+}
+
+.shutter {
+  background: radial-gradient(circle at 35% 30%, #e2545d, var(--x-berry) 60%, var(--x-berry-dark));
+  border: 4px solid var(--x-gold);
+  box-shadow: 0 4px 0 var(--x-gold-dark);
+}
+
+.shutter:hover {
+  background: radial-gradient(circle at 35% 30%, #ec6770, #c02530 60%, var(--x-berry-dark));
+}
+
+/* What's covered so far. */
+.meter {
+  background: var(--line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter > span {
+  background: var(--x-berry);
+  border-radius: 999px;
+}
+
+/* Who's going: portraits hung on a green wall, a ribbon between the rows. */
+.cellblock {
+  background: linear-gradient(180deg, var(--x-pine-2), var(--x-pine));
+  border: 3px solid var(--x-gold);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.tier__label {
+  background: none;
+  color: var(--x-gold);
+  padding: 4px 6px;
+}
+
+.tier__row {
+  gap: 6px;
+}
+
+.tier__floor {
+  height: 6px;
+  margin: 8px 0;
+  border-radius: 999px;
+  background: var(--x-cane);
+}
+
+.cell,
+.tier__row .cell:last-child {
+  background: var(--x-snow);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  padding: 3px;
+}
+
+.cell__tag {
+  background: none;
+  color: var(--x-pine);
+}
+
+.cell__frame {
+  background: var(--fill);
+  border-radius: 5px;
+}
+
+.cell__number {
+  background: none;
+  color: var(--x-berry-dark);
+}
+
+.cell--empty,
+.tier__row .cell--empty:last-child {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  outline: 2px dashed rgba(255, 255, 255, 0.35);
+  outline-offset: -2px;
+}
+
+.cell--empty .cell__tag {
+  background: none;
+  color: var(--x-snow);
+}
+
+.cell--empty .cell__frame {
+  background: none;
+}
+
+.cell--empty .cell__number {
+  color: transparent;
+}

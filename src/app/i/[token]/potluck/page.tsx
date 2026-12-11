@@ -26,7 +26,7 @@ export default async function PotluckPage({ params }: { params: { token: string 
       </div>
 
       <div className="body">
-        <h1>Mess hall duty</h1>
+        <h1>{theme.potluckTitle}</h1>
         <p className="lede">Everyone brings one thing. Here&rsquo;s what&rsquo;s covered so far.</p>
 
         <div className="box box--quiet">

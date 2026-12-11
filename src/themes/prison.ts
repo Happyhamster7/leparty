@@ -29,6 +29,11 @@ export const PRISON: ThemePack = {
     rsvpYesLabel: 'Report for intake',
     nameFieldLabel: 'Name on your paperwork',
     seeBookingLabel: 'See your paperwork',
+    inviteEyebrow: 'Notice of detainment',
+    inviteTagLabel: 'Form 1-A',
+    fileLabel: 'File',
+    intakeDoneLabel: 'Intake complete',
+    potluckTitle: 'Mess hall duty',
   },
   // The pixel kit's palette: dark brown on parchment, never black on white.
   tokens: {
@@ -48,6 +53,7 @@ export const PRISON: ThemePack = {
     href: '/themes/prison/skin.css',
     fonts: 'https://fonts.googleapis.com/css2?family=Jersey+10&display=swap',
   },
+  camera: { lineup: true },
   roster: { bars: true, vacantLabel: 'Vacant', newestRowLabel: 'Fresh meat', rowLabel: 'Level' },
   // Chiptune: square waves, like the art.
   sounds: {

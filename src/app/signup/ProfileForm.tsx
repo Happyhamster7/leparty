@@ -8,7 +8,7 @@ function Submit({ editing }: { editing: boolean }) {
   const { pending } = useFormStatus();
   return (
     <button className="btn" type="submit" disabled={pending}>
-      {pending ? 'Filing…' : editing ? 'Save' : 'Continue'}
+      {pending ? 'Saving…' : editing ? 'Save' : 'Continue'}
     </button>
   );
 }

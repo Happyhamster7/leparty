@@ -18,11 +18,14 @@ export default function DoorPhotos({
   eventId,
   people,
   photo,
+  lineup,
 }: {
   eventId: string;
   people: NeedsPhoto[];
   /** The theme's word for a photo, lower case: "mugshot". */
   photo: string;
+  /** Dress the camera frame as a police line-up. */
+  lineup: boolean;
 }) {
   const [open, setOpen] = useState<string | null>(null);
 
@@ -69,6 +72,8 @@ export default function DoorPhotos({
             participantId={active.participantId}
             plate={active.plate}
             existingUrl={null}
+            photoNoun={photo.charAt(0).toUpperCase() + photo.slice(1)}
+            lineup={lineup}
             compact
           />
         </div>

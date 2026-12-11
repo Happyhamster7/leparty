@@ -17,6 +17,11 @@ export type ThemePack = {
    * for example `{ '--rust': '#1d4ed8' }`.
    */
   tokens: Record<`--${string}`, string>;
+  /** How the camera frame is dressed when a guest takes their photo. */
+  camera: {
+    /** Draw a police line-up: a height chart and an example to copy. */
+    lineup: boolean;
+  };
   /** How the "who's going" wall is dressed. */
   roster: {
     /** Draw bars across each photo. */
@@ -99,4 +104,14 @@ export type ThemeCopy = {
   nameFieldLabel: string;
   /** Link to a finished signup: "See your paperwork". */
   seeBookingLabel: string;
+  /** Small line above the party's name on an invite: "Notice of detainment". */
+  inviteEyebrow: string;
+  /** Top-bar tag on an invite: "Form 1-A". */
+  inviteTagLabel: string;
+  /** Printed before the attendee's number on a finished signup: "File". */
+  fileLabel: string;
+  /** Top bar of a finished signup: "Intake complete". */
+  intakeDoneLabel: string;
+  /** Heading of the page that asks what you're bringing: "Mess hall duty". */
+  potluckTitle: string;
 };

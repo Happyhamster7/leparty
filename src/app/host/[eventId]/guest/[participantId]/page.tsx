@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { db, MUGSHOT_BUCKET, siteUrl } from '@/lib/supabase';
 import { isHost } from '@/lib/host';
-import { getTheme } from '@/themes';
+import { themePack } from '@/themes';
 import { formatHeldOn, type EventRow } from '@/lib/types';
 import GuestForm from './GuestForm';
 import GuestPhoto from './GuestPhoto';
@@ -51,7 +51,8 @@ export default async function GuestPage({
   if (!participant || !event) notFound();
   const p = participant as unknown as Participant;
   const ev = event as EventRow;
-  const theme = getTheme(ev.theme_key);
+  const pack = themePack(ev.theme_key);
+  const theme = pack.copy;
 
   let photoUrl: string | null = null;
   if (p.photo_path) {
@@ -131,6 +132,8 @@ export default async function GuestPage({
               participantId={params.participantId}
               plate={plate}
               existingUrl={photoUrl}
+              photoNoun={theme.photoNoun}
+              lineup={pack.camera.lineup}
               compact
             />
             {p.photo_path ? (

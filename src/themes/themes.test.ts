@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { THEME_PACKS, getTheme, sitePack, themeCss, themePack } from './index';
 import { PRISON } from './prison';
 import { PLAIN } from './plain';
+import { CHRISTMAS } from './christmas';
 
 test('every pack fills in every word, token and roster setting the others do', () => {
   const copyKeys = Object.keys(PRISON.copy).sort();
@@ -12,6 +13,7 @@ test('every pack fills in every word, token and roster setting the others do', (
     assert.deepEqual(Object.keys(pack.tokens).sort(), tokenKeys, `${pack.key} tokens`);
     for (const [k, v] of Object.entries(pack.copy)) assert.ok(v.trim(), `${pack.key}.${k} is blank`);
     assert.ok(pack.roster.vacantLabel.trim(), `${pack.key} vacant label`);
+    assert.equal(typeof pack.camera.lineup, 'boolean', `${pack.key} camera`);
   }
 });
 
@@ -44,9 +46,21 @@ test('pages with no party are Plain unless SITE_THEME names a pack', () => {
 
 test('Plain carries no prison words', () => {
   const words = [...Object.values(PLAIN.copy), ...Object.values(PLAIN.roster), PLAIN.groupName(0)].join(' ').toLowerCase();
-  for (const w of ['warden', 'inmate', 'mugshot', 'cell', 'block', 'intake', 'charge', 'prison', 'jail']) {
+  for (const w of ['warden', 'inmate', 'mugshot', 'cell', 'block', 'intake', 'charge', 'prison', 'jail', 'detain', 'mess hall', 'form 1']) {
     assert.ok(!words.includes(w), `Plain says "${w}"`);
   }
+});
+
+test('Christmas keeps to its own words too, and names its sleighs after reindeer', () => {
+  const words = [...Object.values(CHRISTMAS.copy), ...Object.values(CHRISTMAS.roster), CHRISTMAS.groupName(0), CHRISTMAS.gameWords?.shop].join(' ').toLowerCase();
+  for (const w of ['warden', 'inmate', 'mugshot', 'cell', 'block', 'intake', 'charge', 'prison', 'jail', 'detain', 'mess hall', 'form 1']) {
+    assert.ok(!words.includes(w), `Christmas says "${w}"`);
+  }
+  assert.equal(CHRISTMAS.groupName(0), 'Dasher');
+  assert.equal(CHRISTMAS.groupName(8), 'Rudolph');
+  assert.equal(themePack('christmas'), CHRISTMAS);
+  // Only Prison photographs its guests against a height chart.
+  assert.deepEqual(THEME_PACKS.filter((p) => p.camera.lineup), [PRISON]);
 });
 
 test('default group names are distinct for as many groups as a party can have', () => {

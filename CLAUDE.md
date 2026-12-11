@@ -187,6 +187,8 @@ too.
   reads as data, IBM Plex Sans for body.
 - Adding a theme: write a pack in `src/themes`, register it in
   `index.ts`. `themes.test.ts` fails if it leaves a word or token out.
+  A pack also says how the camera frame is dressed (`camera.lineup`:
+  only Prison photographs guests against a height chart).
   A pack may also bring a `skin` (a stylesheet under `public/themes`),
   `sounds` for the TV's cues, and `gameWords`.
 
@@ -199,8 +201,9 @@ Built: self-service signup (`/signup`, `/parties`), party signup
 the TV (`/tv/<display-token>`), the bar (`/bar/<bar-token>`), and the
 costume vote (opened from the event page; guests vote at
 `/vote/<pollId>`; see `src/lib/polls`), and clips (a team films on
-its phone, the TV loops them; see `src/lib/clips`). Two themes: Prison (`jail`)
-and Plain.
+its phone, the TV loops them; see `src/lib/clips`). Three themes: Prison (`jail`),
+Christmas (`christmas`: North Pole words, reindeer-named sleighs, and a
+skin drawn entirely in CSS with no image files) and Plain.
 
 Verified by driving it in a real browser against the real Supabase
 project, with a throwaway party, after the theme and session work:

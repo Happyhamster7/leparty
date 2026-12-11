@@ -30,6 +30,11 @@ export const PLAIN: ThemePack = {
     rsvpYesLabel: 'I’m coming',
     nameFieldLabel: 'Your name',
     seeBookingLabel: 'See your details',
+    inviteEyebrow: 'You’re invited',
+    inviteTagLabel: 'Invitation',
+    fileLabel: 'No.',
+    intakeDoneLabel: 'Signup complete',
+    potluckTitle: 'What are you bringing',
   },
   tokens: {
     '--paper': '#f3f4f6',
@@ -44,6 +49,7 @@ export const PLAIN: ThemePack = {
     '--rust': '#1d4ed8',
     '--rust-dark': '#1e40af',
   },
+  camera: { lineup: false },
   roster: { bars: false, vacantLabel: 'Open', newestRowLabel: null, rowLabel: null },
   groupName: (i) => `Team ${letter(i)}`,
 };

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { db, MUGSHOT_BUCKET } from '@/lib/supabase';
 import { isHost } from '@/lib/host';
-import { getTheme } from '@/themes';
+import { themePack } from '@/themes';
 import type { EventRow } from '@/lib/types';
 import CheckinGrid, { type GridPerson } from './CheckinGrid';
 import DoorRegister from './DoorRegister';
@@ -33,7 +33,8 @@ export default async function CheckinPage({ params }: { params: { eventId: strin
 
   if (!event) notFound();
   const ev = event as EventRow;
-  const theme = getTheme(ev.theme_key);
+  const pack = themePack(ev.theme_key);
+  const theme = pack.copy;
 
   const { data: rows } = await supabase
     .from('participants')
@@ -100,7 +101,7 @@ export default async function CheckinPage({ params }: { params: { eventId: strin
         <hr className="rule" />
 
         <h2>{theme.photoNounPlural} at the door</h2>
-        <DoorPhotos eventId={params.eventId} people={needsPhoto} photo={theme.photoNoun.toLowerCase()} />
+        <DoorPhotos eventId={params.eventId} people={needsPhoto} photo={theme.photoNoun.toLowerCase()} lineup={pack.camera.lineup} />
 
         <hr className="rule" />
 

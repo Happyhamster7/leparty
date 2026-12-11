@@ -6,11 +6,11 @@ import { device, makeParty, payPrizes, signInAsHost, startGame, startRound } fro
  * zoom the whole thing out, which is how the game first looked on a
  * real phone. Wide tables are allowed to scroll inside a .scroller.
  */
-test('every screen fits the narrowest phone, in both themes', async ({ browser }) => {
+test('every screen fits the narrowest phone, in every theme', async ({ browser }) => {
   const host = await device(browser);
   await signInAsHost(host);
 
-  for (const theme of ['jail', 'plain']) {
+  for (const theme of ['jail', 'christmas', 'plain']) {
     const party = await makeParty(host, { blocks: 8, perBlock: 2, theme });
     await startGame(host, party);
     await startRound(host, 'Flip cup');
