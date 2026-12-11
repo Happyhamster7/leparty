@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { THEME_PACKS, getTheme, sitePack, themeCss, themePack } from './index';
 import { PRISON } from './prison';
 import { PLAIN } from './plain';
+import { CHRISTMAS } from './christmas';
 
 test('every pack fills in every word, token and roster setting the others do', () => {
   const copyKeys = Object.keys(PRISON.copy).sort();
@@ -47,6 +48,16 @@ test('Plain carries no prison words', () => {
   for (const w of ['warden', 'inmate', 'mugshot', 'cell', 'block', 'intake', 'charge', 'prison', 'jail']) {
     assert.ok(!words.includes(w), `Plain says "${w}"`);
   }
+});
+
+test('Christmas keeps to its own words too, and names its sleighs after reindeer', () => {
+  const words = [...Object.values(CHRISTMAS.copy), ...Object.values(CHRISTMAS.roster), CHRISTMAS.groupName(0), CHRISTMAS.gameWords?.shop].join(' ').toLowerCase();
+  for (const w of ['warden', 'inmate', 'mugshot', 'cell', 'block', 'intake', 'charge', 'prison', 'jail']) {
+    assert.ok(!words.includes(w), `Christmas says "${w}"`);
+  }
+  assert.equal(CHRISTMAS.groupName(0), 'Dasher');
+  assert.equal(CHRISTMAS.groupName(8), 'Rudolph');
+  assert.equal(themePack('christmas'), CHRISTMAS);
 });
 
 test('default group names are distinct for as many groups as a party can have', () => {

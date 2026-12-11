@@ -1,11 +1,12 @@
 import type { ThemeCopy, ThemePack } from './types';
 import { PRISON } from './prison';
 import { PLAIN } from './plain';
+import { CHRISTMAS } from './christmas';
 
 export type { ThemeCopy, ThemePack } from './types';
 
 /** Every theme a host can pick, in picker order. */
-export const THEME_PACKS: ThemePack[] = [PRISON, PLAIN];
+export const THEME_PACKS: ThemePack[] = [PRISON, CHRISTMAS, PLAIN];
 
 const BY_KEY = new Map(THEME_PACKS.map((p) => [p.key, p]));
 
