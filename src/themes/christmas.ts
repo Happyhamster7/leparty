@@ -32,6 +32,11 @@ export const CHRISTMAS: ThemePack = {
     rsvpYesLabel: 'Put me on the list',
     nameFieldLabel: 'Name on your stocking',
     seeBookingLabel: 'See your stocking',
+    inviteEyebrow: 'A letter from the North Pole',
+    inviteTagLabel: 'Special delivery',
+    fileLabel: 'Elf no.',
+    intakeDoneLabel: 'You’re on the list',
+    potluckTitle: 'The Christmas feast',
   },
   // Pine ink on snow, with berry red as the one accent.
   tokens: {
@@ -51,6 +56,7 @@ export const CHRISTMAS: ThemePack = {
     href: '/themes/christmas/skin.css',
     fonts: 'https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap',
   },
+  camera: { lineup: false },
   roster: { bars: false, vacantLabel: 'Open', newestRowLabel: 'Just arrived', rowLabel: 'Row' },
   // Sleigh bells: bright sine tones, high and quick.
   sounds: {

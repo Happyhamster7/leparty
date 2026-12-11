@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { loadInvite } from '@/lib/invite';
-import { getTheme } from '@/themes';
+import { themePack } from '@/themes';
 import { db, MUGSHOT_BUCKET } from '@/lib/supabase';
 import Camera from './Camera';
 
@@ -10,7 +10,8 @@ export const dynamic = 'force-dynamic';
 export default async function MugshotPage({ params }: { params: { token: string } }) {
   const ctx = await loadInvite(params.token);
   if (!ctx) notFound();
-  const theme = getTheme(ctx.event.theme_key);
+  const pack = themePack(ctx.event.theme_key);
+  const theme = pack.copy;
 
   let existingUrl: string | null = null;
   if (ctx.participant.photo_path) {
@@ -39,7 +40,7 @@ export default async function MugshotPage({ params }: { params: { token: string 
           Goes on the big screen all night, and on every list your name appears in.
         </p>
 
-        <Camera token={params.token} plate={plate} existingUrl={existingUrl} />
+        <Camera token={params.token} plate={plate} existingUrl={existingUrl} photoNoun={theme.photoNoun} lineup={pack.camera.lineup} />
 
         <div className="btn-row" style={{ marginTop: 14 }}>
           <Link className="btn btn--quiet btn--inline" href={`/i/${params.token}/identity`}>

@@ -16,7 +16,13 @@ export default function MugshotCapture({
   upload,
   onDone,
   compact = false,
+  photoNoun = 'Photo',
+  lineup = false,
 }: {
+  /** The theme's word for a photo: "Mugshot". */
+  photoNoun?: string;
+  /** Dress the frame as a police line-up: a height chart and an example to copy. */
+  lineup?: boolean;
   plate: string;
   existingUrl: string | null;
   upload: (fd: FormData) => Promise<UploadResult>;
@@ -116,7 +122,7 @@ export default function MugshotCapture({
 
   return (
     <>
-      <div className="camera" style={compact ? { maxWidth: 260, margin: '0 auto 16px' } : undefined}>
+      <div className={`camera${lineup ? ' camera--lineup' : ''}`} style={compact ? { maxWidth: 260, margin: '0 auto 16px' } : undefined}>
         <video
           ref={videoRef}
           playsInline
@@ -127,10 +133,10 @@ export default function MugshotCapture({
 
         {!live && preview ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={preview} alt="Mugshot" />
+          <img src={preview} alt={photoNoun} />
         ) : null}
 
-        {!live && !preview ? (
+        {!live && !preview && lineup ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/mugshot-example.png" alt="" className="hint-example" />
@@ -141,12 +147,20 @@ export default function MugshotCapture({
           </>
         ) : null}
 
-        <div className="chart" aria-hidden="true">
-          <span>6&prime;2&Prime;</span>
-          <span>5&prime;10&Prime;</span>
-          <span>5&prime;6&Prime;</span>
-          <span>5&prime;2&Prime;</span>
-        </div>
+        {!live && !preview && !lineup ? (
+          <div className="hint hint--plain">
+            <span>FACE IN THE BOX, SHOULDERS IN FRAME</span>
+          </div>
+        ) : null}
+
+        {lineup ? (
+          <div className="chart" aria-hidden="true">
+            <span>6&prime;2&Prime;</span>
+            <span>5&prime;10&Prime;</span>
+            <span>5&prime;6&Prime;</span>
+            <span>5&prime;2&Prime;</span>
+          </div>
+        ) : null}
 
         <div className="plate">{plate}</div>
       </div>
@@ -195,7 +209,7 @@ export default function MugshotCapture({
       {error ? <p className="error" role="alert">{error}</p> : null}
       {saved ? (
         <p className="small" style={{ color: '#0f5438', marginTop: -8 }}>
-          Mugshot filed.
+          {photoNoun} saved.
         </p>
       ) : null}
       {cameraDenied && !error ? (
@@ -207,7 +221,7 @@ export default function MugshotCapture({
 
       {blob ? (
         <button className="btn" type="button" onClick={send} disabled={busy}>
-          {busy ? 'Filing…' : 'Save mugshot'}
+          {busy ? 'Saving…' : `Save ${photoNoun.toLowerCase()}`}
         </button>
       ) : null}
     </>

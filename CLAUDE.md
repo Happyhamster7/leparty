@@ -187,6 +187,8 @@ too.
   reads as data, IBM Plex Sans for body.
 - Adding a theme: write a pack in `src/themes`, register it in
   `index.ts`. `themes.test.ts` fails if it leaves a word or token out.
+  A pack also says how the camera frame is dressed (`camera.lineup`:
+  only Prison photographs guests against a height chart).
   A pack may also bring a `skin` (a stylesheet under `public/themes`),
   `sounds` for the TV's cues, and `gameWords`.
 

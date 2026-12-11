@@ -581,6 +581,11 @@ a:focus-visible {
   z-index: 1;
 }
 
+/* With no height chart on the right, the hint sits in the middle. */
+.camera .hint--plain {
+  padding: 0 20px;
+}
+
 .hint__badge {
   background: var(--rust);
   color: #fff;

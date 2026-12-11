@@ -29,8 +29,10 @@ export default async function BookedPage({ params }: { params: { token: string }
   return (
     <div className="shell">
       <div className="topbar">
-        <span>{theme.intakeLabel.toUpperCase()} COMPLETE</span>
-        <span>FILE {participant.inmate_number ?? '----'}</span>
+        <span>{theme.intakeDoneLabel.toUpperCase()}</span>
+        <span>
+          {theme.fileLabel.toUpperCase()} {participant.inmate_number ?? '----'}
+        </span>
       </div>
 
       <div className="body">
@@ -44,8 +46,8 @@ export default async function BookedPage({ params }: { params: { token: string }
             style={{
               width: 78,
               height: 96,
-              background: '#d8d2c4',
-              border: '1px solid #b9b2a2',
+              background: 'var(--fill)',
+              border: '1px solid var(--line)',
               flexShrink: 0,
               display: 'flex',
               alignItems: 'center',
@@ -143,7 +145,7 @@ export default async function BookedPage({ params }: { params: { token: string }
         </div>
 
         <p className="small" style={{ marginTop: 14, textAlign: 'center' }}>
-          {categoryLabel ? `Filed under ${categoryLabel.toLowerCase()}. ` : ''}
+          {categoryLabel ? `Listed under ${categoryLabel.toLowerCase()}. ` : ''}
           This link stays live until the night.
         </p>
       </div>
