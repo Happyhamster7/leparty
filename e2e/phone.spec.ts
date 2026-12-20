@@ -1,5 +1,5 @@
 import { devices, expect, test } from '@playwright/test';
-import { device, makeParty, payPrizes, signInAsHost, startGame, startRound } from './helpers';
+import { admin, device, makeParty, payPrizes, signInAsHost, startGame, startRound } from './helpers';
 
 /**
  * Nothing may be wider than the screen. A page that is makes a phone
@@ -21,10 +21,12 @@ test('every screen fits the narrowest phone, in every theme', async ({ browser }
     const hostPhone = await device(browser, small);
     await hostPhone.context().addCookies(await host.context().cookies());
     const guestPhone = await device(browser, small);
+    const { data: cohost } = await admin().from('event_cohosts').insert({ event_id: party.eventId, name: 'ZZTEST cohost with a long name' }).select('token').single();
     const pages: [string, typeof hostPhone, string][] = [
       ['team phone', guestPhone, `/b/${party.blocks[0].join_token}`],
       ['bar', guestPhone, `/bar/${party.barToken}`],
       ['TV', guestPhone, `/tv/${party.displayToken}`],
+      ['cohost', guestPhone, `/cohost/${cohost!.token}`],
       ['signup', guestPhone, '/signup'],
       ['host game console', hostPhone, `/host/${party.eventId}/game`],
       ['host party page', hostPhone, `/host/${party.eventId}`],

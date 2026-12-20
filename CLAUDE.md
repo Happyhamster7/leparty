@@ -50,7 +50,7 @@ place for a one-off run without Docker. A new migration must also go
 there. When a change touches a flow these tests play, run them; when it
 adds a flow, add a test.
 
-Migrations are in `supabase/migrations/`, numbered `0001`–`0013`, run in order against the Supabase SQL editor.
+Migrations are in `supabase/migrations/`, numbered `0001`–`0014`, run in order against the Supabase SQL editor.
 Each new one must actually be run before its feature works — nothing
 auto-applies them. If `npm run build` hangs right after the
 `Next.js 14.2.35` banner with no further output, it's not your code:
@@ -84,14 +84,18 @@ in. A game refers to them by id. It never creates, copies or syncs
 people or groups — that is exactly what produced duplicate guests and
 duplicate teams at the live event.
 
-**No auth, two cookies and three links.** A guest's whole identity is
+**No auth, two cookies and four links.** A guest's whole identity is
 their browser's `leparty_profile` cookie, which carries `people.profile_token` — set at
 `/signup`, the one link the host hands out for everything. A specific
 party invite carries `participants.invite_token` the same way. The
 host console is a passcode in an httpOnly cookie. A block's card
 carries `blocks.join_token`; the TV and the bar each open with their
 own token (`events.display_token`, `events.bar_token`, see
-`src/lib/screens.ts`) so neither ever holds the host passcode. Right
+`src/lib/screens.ts`) so neither ever holds the host passcode. A
+cohost opens a read-only page for one party with their own link
+(`event_cohosts.token`, see `src/lib/cohosts.ts`): it has no forms,
+shows no invite, TV, bar or card link, and every host action still
+checks the passcode. Don't let a cohost link into `/host`. Right
 for a private party, wrong for anything else.
 
 **`people` persists across parties; everything else is per-event.**
@@ -208,7 +212,8 @@ Built: self-service signup (`/signup`, `/parties`), party signup
 the TV (`/tv/<display-token>`), the bar (`/bar/<bar-token>`), and the
 costume vote (opened from the event page; guests vote at
 `/vote/<pollId>`; see `src/lib/polls`), and clips (a team films on
-its phone, the TV loops them; see `src/lib/clips`). Three themes: Prison (`jail`),
+its phone, the TV loops them; see `src/lib/clips`), and cohosts (the
+host adds one on the event page and sends them `/cohost/<token>`). Three themes: Prison (`jail`),
 Christmas (`christmas`: North Pole words, reindeer-named sleighs, and a
 skin drawn entirely in CSS with no image files) and Plain.
 

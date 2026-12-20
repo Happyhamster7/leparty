@@ -338,6 +338,29 @@ signed links that last an hour.
 
 ---
 
+## Cohosts
+
+Added by migration `0014`. People the host lets look at one party.
+
+### event_cohosts
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | uuid | PK |
+| event_id | uuid | FK events, cascades |
+| name | text | A label for the host. Not a guest: never linked to `people` |
+| token | text | Unguessable, unique. Opens the read-only page at `/cohost/<token>` |
+
+A cohost's whole role is holding their link, the same as the TV and the
+bar. The page it opens shows one party's headcount, potluck, dietary
+notes, guest list and teams, and selects nothing that would let a
+reader act as someone else: no invite links, no TV or bar link, no card
+tokens, no capacity bands. It has no forms; every host action still
+checks the passcode cookie. Each cohost has their own row, so removing
+one kills only that link.
+
+---
+
 ## Implementation notes (phase 1, built)
 
 **The invite link is a participant token, not a person token.**
