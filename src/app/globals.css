@@ -2131,6 +2131,54 @@ table.list td.tight {
   background: #000;
 }
 
+/* Cohosts: the host's list of them, and the teams on a cohost's own page. */
+.cohost-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 8px 0;
+}
+
+.cohost-list__row + .cohost-list__row {
+  border-top: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+}
+
+.cohost-list__name {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cohost-form {
+  margin-bottom: 24px;
+}
+
+.cohost-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.cohost-form__name {
+  flex: 1 1 200px;
+  max-width: 360px;
+}
+
+.cohost-teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.cohost-team {
+  margin: 0;
+  border-left-width: 6px;
+  border-left-style: solid;
+  overflow-wrap: anywhere;
+}
+
 .g-sound {
   float: right;
   margin: 0 0 8px 8px;

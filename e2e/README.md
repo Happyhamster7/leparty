@@ -7,6 +7,7 @@ the bar's tablet and the TV, each in its own browser.
 | File | What it plays |
 | --- | --- |
 | `core.spec.ts` | A guest signing up and joining; the door and the draw; the TV and bar links; claiming a block card; switching themes |
+| `cohost.spec.ts` | Adding a cohost, what their link shows and doesn't, and removing them |
 | `game.spec.ts` | A whole night of the game from every seat; the API's seat rules; double taps and bursts of writes |
 | `extras.spec.ts` | The costume vote; shelf editing; the four phone games `game.spec.ts` doesn't play |
 | `clips.spec.ts` | Filming while drinking, through to private storage and the TV |

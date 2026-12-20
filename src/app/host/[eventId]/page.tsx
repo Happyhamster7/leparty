@@ -15,6 +15,9 @@ import { liveTally, showingPoll } from '@/lib/polls/polls';
 import { closeCostumeVote, hideCostumeVote, openCostumeVote } from './pollActions';
 import { listClips } from '@/lib/clips/clips';
 import { hideClip } from './clipActions';
+import { listCohosts } from '@/lib/cohosts';
+import { removeCohost } from './cohostActions';
+import CohostForm from './CohostForm';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +53,7 @@ export default async function EventPage({ params }: { params: { eventId: string 
   const game = await sessions.store.activeForEvent(params.eventId);
   const poll = await showingPoll(params.eventId);
   const clips = await listClips(params.eventId, { liveOnly: false, limit: 30 });
+  const cohosts = await listCohosts(params.eventId);
   const count = poll?.status === 'open' ? await liveTally(poll) : poll?.results ?? null;
 
   const [{ data: participants }, { data: blocks }, tally, { data: allParts }] =
@@ -296,6 +300,30 @@ export default async function EventPage({ params }: { params: { eventId: string 
             </p>
           </div>
         )}
+
+        <h2>Cohosts</h2>
+        <p className="small" style={{ marginBottom: 14 }}>
+          A cohost gets their own link to a read-only page for this party: who&rsquo;s coming, the
+          potluck, allergies and the {theme.groupNounPlural.toLowerCase()}. They can&rsquo;t change
+          anything, can&rsquo;t see your other parties, and never need your passcode. Remove one and
+          their link stops working.
+        </p>
+        {cohosts.length > 0 ? (
+          <div className="box box--quiet cohost-list">
+            {cohosts.map((c) => (
+              <div className="cohost-list__row" key={c.id}>
+                <strong className="cohost-list__name">{c.name}</strong>
+                <CopyLink url={`${base}/cohost/${c.token}`} label="COPY THEIR LINK" />
+                <form action={removeCohost.bind(null, params.eventId, c.id)}>
+                  <button className="copy-link" type="submit" aria-label={`Remove ${c.name}`}>
+                    REMOVE
+                  </button>
+                </form>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        <CohostForm eventId={params.eventId} />
 
         <h2>Games</h2>
         {game ? (
